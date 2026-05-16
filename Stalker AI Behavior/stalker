@@ -1,0 +1,70 @@
+using UnityEngine;
+using UnityEngine.AI;
+
+public class StalkerAI : MonoBehaviour
+{
+    public enum StalkerState
+    {
+        Stalk,
+        Ambush,
+        PlayerDetected,
+        PlayerLightDetected,
+        Escalation
+    }
+
+    public StalkerState currentState;
+
+    public Transform player;
+    public NavMeshAgent agent;
+
+    void Update()
+    {
+        switch (currentState)
+        {
+            case StalkerState.Stalk:
+                Roam();
+                break;
+
+            case StalkerState.Ambush:
+                Ambush();
+                break;
+
+            case StalkerState.PlayerDetected:
+                ChasePlayer();
+                break;
+
+            case StalkerState.PlayerLightDetected:
+                DetectLight();
+                break;
+
+            case StalkerState.Escalation:
+                IncreaseAggression();
+                break;
+        }
+    }
+
+    void Roam()
+    {
+        Debug.Log("Roaming...");
+    }
+
+    void Ambush()
+    {
+        Debug.Log("Waiting near checkpoint...");
+    }
+
+    void ChasePlayer()
+    {
+        agent.SetDestination(player.position);
+    }
+
+    void DetectLight()
+    {
+        Debug.Log("Light detected");
+    }
+
+    void IncreaseAggression()
+    {
+        agent.speed += 0.5f;
+    }
+}

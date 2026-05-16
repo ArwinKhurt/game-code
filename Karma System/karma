@@ -1,0 +1,23 @@
+using UnityEngine;
+
+public class KarmaSystem : MonoBehaviour
+{
+    public int karma = 0;
+
+    public void AddKarma(int amount)
+    {
+        karma += amount;
+    }
+
+    public void CheckEnding()
+    {
+        if (karma >= 50)
+        {
+            Debug.Log("Positive Ending");
+        }
+        else
+        {
+            Debug.Log("Negative Ending");
+        }
+    }
+}

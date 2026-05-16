@@ -1,0 +1,25 @@
+using UnityEngine;
+
+public class Flashlight : MonoBehaviour
+{
+    public Light flashlight;
+    public float battery = 100f;
+
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.F))
+        {
+            flashlight.enabled = !flashlight.enabled;
+        }
+
+        if (flashlight.enabled)
+        {
+            battery -= Time.deltaTime * 2f;
+        }
+
+        if (battery <= 0)
+        {
+            flashlight.enabled = false;
+        }
+    }
+}

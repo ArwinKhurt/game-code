@@ -1,0 +1,12 @@
+using UnityEngine;
+
+public class MapUnlock : MonoBehaviour
+{
+    public bool mapUnlocked = false;
+
+    public void UnlockMap()
+    {
+        mapUnlocked = true;
+        Debug.Log("New Map Unlocked");
+    }
+}

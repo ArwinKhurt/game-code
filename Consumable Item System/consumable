@@ -1,0 +1,38 @@
+using UnityEngine;
+
+public class ConsumableItem : MonoBehaviour
+{
+    public enum ItemType
+    {
+        Pills,
+        Bandage,
+        Medic,
+        Candle
+    }
+
+    public ItemType itemType;
+
+    public void UseItem(PlayerStats player)
+    {
+        switch (itemType)
+        {
+            case ItemType.Pills:
+                player.RestoreSanity(30f);
+                break;
+
+            case ItemType.Bandage:
+                player.health += 20f;
+                break;
+
+            case ItemType.Medic:
+                player.health += 50f;
+                break;
+
+            case ItemType.Candle:
+                player.RestoreSanity(10f);
+                break;
+        }
+
+        Destroy(gameObject);
+    }
+}

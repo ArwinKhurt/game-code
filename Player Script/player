@@ -1,0 +1,66 @@
+using UnityEngine;
+
+public class PlayerStats : MonoBehaviour
+{
+    public float health = 100f;
+    public float sanity = 100f;
+    public int karma = 0;
+
+    public float stamina = 100f;
+
+    void Update()
+    {
+        CheckSanityEffects();
+    }
+
+    void CheckSanityEffects()
+    {
+        if (sanity >= 75)
+        {
+            Debug.Log("Normal State");
+        }
+        else if (sanity >= 50)
+        {
+            Debug.Log("Slight Blur + Fake Footsteps");
+        }
+        else if (sanity >= 25)
+        {
+            Debug.Log("Fake Enemies + UI Glitches");
+        }
+        else if (sanity > 0)
+        {
+            Debug.Log("Extreme Fear State");
+        }
+        else
+        {
+            Die();
+        }
+    }
+
+    public void TakeDamage(float damage)
+    {
+        health -= damage;
+
+        if (health <= 0)
+        {
+            Die();
+        }
+    }
+
+    public void ReduceSanity(float amount)
+    {
+        sanity -= amount;
+        sanity = Mathf.Clamp(sanity, 0, 100);
+    }
+
+    public void RestoreSanity(float amount)
+    {
+        sanity += amount;
+        sanity = Mathf.Clamp(sanity, 0, 100);
+    }
+
+    void Die()
+    {
+        Debug.Log("Player Died");
+    }
+}
